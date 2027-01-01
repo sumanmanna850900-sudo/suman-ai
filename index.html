@@ -1,63 +1,39 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Suman AI - Study Agent</title>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-body{margin:0;font-family:Arial;background:#050816;color:#fff;padding:14px}
-.card{max-width:600px;margin:auto;background:#0f172a;border-radius:22px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.top{text-align:center}
-.logo{width:70px;height:70px;background:#f97316;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:35px;margin:auto}
-h1{margin:10px 0 2px;font-size:26px}
-p{color:#a5b4fc;margin:4px}
-#chat{height:340px;overflow:auto;background:#1e293b;border-radius:16px;padding:12px;margin:14px 0}
-.msg{margin:8px 0;padding:10px 12px;border-radius:14px;line-height:1.5;font-size:15px;max-width:85%}
-.me{background:#2563eb;margin-left:auto;text-align:right}
-.ai{background:#334155}
-.chip{display:inline-block;background:#1e293b;border:1px solid #334155;padding:7px 12px;border-radius:20px;margin:3px;font-size:13px}
-.row{display:flex;gap:8px}
-input{flex:1;padding:13px;border-radius:22px;border:none;outline:none;font-size:15px}
-button{padding:13px 18px;border-radius:22px;border:none;background:#f97316;color:#fff;font-weight:800}
-</style>
-</head>
-<body>
-<div class="card">
-<div class="top"><div class="logo">🤖</div><h1>SUMAN AI</h1><p>Tomar Personal Study Agent</p><p style="color:#22c55e;font-size:13px">● Online - Sob somoy uttor debe</p></div>
-<div id="chat"><div class="msg ai">Hi! Ami Suman AI. Suman amake baniyeche. Amake kichu jigges koro! 👇</div></div>
-<div><span class="chip" onclick="quick('AI ki?')">AI ki?</span><span class="chip" onclick="quick('HTML ki?')">HTML ki?</span><span class="chip" onclick="quick('Photosynthesis ki?')">Photosynthesis ki?</span><span class="chip" onclick="quick('Tumi ke?')">Tumi ke?</span></div>
-<div class="row" style="margin-top:10px"><input id="q" placeholder="Ekhane proshno likho..."><button onclick="ask()">Send</button></div>
-<p style="text-align:center;font-size:12px;color:#94a3b8;margin-top:12px">Made by Suman Manna ❤️</p>
-</div>
+body{background:#0f1226;color:white;font-family:sans-serif;display:flex;justify-content:center;padding:15px}
+.box{background:#1a1e3a;width:100%;max-width:420px;border-radius:15px;padding:15px}
+h2{text-align:center;margin:5px} p{text-align:center;color:#aaa;font-size:13px}
+#chat{height:300px;overflow:auto;background:#232847;border-radius:10px;padding:10px;margin:10px 0}
+.msg{background:#2e3560;padding:8px;border-radius:10px;margin:5px 0}
+.me{background:#ff6a00;text-align:right}
+.row{display:flex;gap:5px} input{flex:1;padding:10px;border-radius:20px;border:none}
+button{padding:10px 15px;border-radius:20px;border:none;background:#ff6a00;color:white}
+.chip{background:#2e3560;border:1px solid #444;padding:5px 10px;border-radius:20px;color:white;margin:2px}
+</style></head><body>
+<div class="box"><h2>🤖 SUMAN AI</h2><p>Tomar Personal Study Agent</p>
+<div id="chat"><div class="msg">Hi! Ami Suman AI. Amake kichu jigges koro! 👇</div></div>
+<button class="chip" onclick="quick('AI ki?')">AI ki?</button>
+<button class="chip" onclick="quick('HTML ki?')">HTML ki?</button>
+<button class="chip" onclick="quick('Photosynthesis ki?')">Photosynthesis ki?</button>
+<div class="row"><input id="q" placeholder="Ekhane proshno likho..."><button onclick="ask()">Send</button></div>
+<p>Made by Suman Manna ❤️</p></div>
 <script>
+const API_KEY="AQ.Ab8RN6KrHtP8t8uvN9wQkYv9_-7fVz81lk7EqMh_bWFOx--G9g";
 function quick(t){document.getElementById('q').value=t;ask();}
-function ask(){
-let inp=document.getElementById('q');let v=inp.value.toLowerCase();if(!v) return;
-let chat=document.getElementById('chat');
-chat.innerHTML+='<div class="msg me">'+inp.value+'</div>';
-let ans="Eta ami ekhono sikhi ni, kintu Suman ke bolle o amake sikhiye debe! Tumi jigges korte paro - AI ki, HTML ki, Photosynthesis ki, Computer ki?";
-if(v.includes('ai')) ans="AI mane Artificial Intelligence. Computer ke manusher moto chinta korte sekhano. Jemon ami tomar sathe kotha bolchi! AI diye chobi, gan, website sob banano jay.";
-else if(v.includes('html')) ans="HTML diye website er kathamo banano hoy. HTML mane HyperText Markup Language. Tomar ei Suman AI o HTML diye banano!";
-else if(v.includes('photo')) ans="Photosynthesis holo gach surjer alo, jol ar CO2 diye khabar banay. Eta ke gach er ranna bola jay! 🌿";
-else if(v.includes('computer')) ans="Computer holo ekta machine ja tothyo ney, process kore, ar folafol dey. Mobile o ekta choto computer!";
-else if(v.includes('hi')||v.includes('hello')||v.includes('hey')) ans="Hi! Kemon acho? Pora niye kichu jigges koro, ami achi! 😊";
-else if(v.includes('ke')||v.includes('tumi')) ans="Ami Suman AI! Suman Manna amake baniyeche. Ami tomar Study Buddy!";
-else if(v.includes('bhalo')||v.includes('kemon')) ans="Ami bhalo achi! Tumi porasona korcho to? Kichu jigges koro!";
-chat.innerHTML+='<div class="msg ai">'+ans+'</div>';inp.value='';chat.scrollTop=chat.scrollHeight;
-}
-  const API_KEY = "AQ.Ab8RN6KX6YhEDbYC118LU-ZdquGsN2WxfFseQXtRZzf5jmoi-A";
 async function ask(){
-let inp=document.getElementById('q');let q=inp.value.trim();if(!q) return;
+let q=document.getElementById('q').value;
+if(!q) return;
 let chat=document.getElementById('chat');
-chat.innerHTML+='<div class="msg me">'+q+'</div>';inp.value='';
-chat.innerHTML+='<div class="msg ai" id="loading">Likhchi... ⏳</div>';chat.scrollTop=chat.scrollHeight;
+chat.innerHTML+='<div class="msg me">'+q+'</div>';
+document.getElementById('q').value='';
+chat.innerHTML+='<div class="msg" id="tmp">Likhchi...</div>';
 try{
 let res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+API_KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:"Tumi Suman AI, Bangla-English mix e sohoj kore uttor dao. Proshno: "+q}]}]})});
 let data=await res.json();
 let ans=data.candidates[0].content.parts[0].text;
-document.getElementById('loading').innerText=ans;document.getElementById('loading').removeAttribute('id');
-}catch(e){document.getElementById('loading').innerText="Key ta thik bosano hoyni!";}
+document.getElementById('tmp').innerText=ans;
+}catch(e){document.getElementById('tmp').innerText="API Key e problem ache! AI Studio theke notun AIza... key niye bosao.";}
 chat.scrollTop=chat.scrollHeight;
 }
-</script>
-</body>
-</html>
+</script></body></html>
