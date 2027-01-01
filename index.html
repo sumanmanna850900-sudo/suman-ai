@@ -27,9 +27,11 @@ button{padding:10px 15px;border-radius:20px;border:none;background:#ff6a00;color
 const API_KEY="AQ.Ab8RN6KH0VINoYl_yfDJjMStbTflt6VY1sNk7BmxtnsmnEMRLA";
 function quick(t){document.getElementById('q').value=t;ask();}
 async function ask(){
-  if(q.toLowerCase().includes("name")||q.includes("naam")||q.includes("nam")){
-document.getElementById('tmp').innerText="Ami SUMAN AI. Amake baniyeche Suman Manna.";
+  if(q.toLowerCase().includes("name")||q.includes("naam")||q.includes("nam"))if(q.toLowerCase().includes("name")||q.includes("naam")||q.includes("nam")){
+let chat=document.getElementById('chat');
+chat.innerHTML+='<div class="msg ai">Ami SUMAN AI. Amake baniyeche Suman Manna.</div>';
 return;
+  
   }
   if(q.toLowerCase().includes("name")||q.includes("naam")||q.includes("nam")){
 document.getElementById('tmp').innerText="Ami SUMAN AI. Amake baniyeche Suman Manna.";
