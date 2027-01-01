@@ -27,6 +27,10 @@ button{padding:10px 15px;border-radius:20px;border:none;background:#ff6a00;color
 const API_KEY="AQ.Ab8RN6KH0VINoYl_yfDJjMStbTflt6VY1sNk7BmxtnsmnEMRLA";
 function quick(t){document.getElementById('q').value=t;ask();}
 async function ask(){
+  if(q.toLowerCase().includes("name")||q.includes("naam")||q.includes("nam")){
+document.getElementById('tmp').innerText="Ami SUMAN AI. Amake baniyeche Suman Manna.";
+return;
+  }
 let q=document.getElementById('q').value;
 if(!q) return;
 let chat=document.getElementById('chat');
