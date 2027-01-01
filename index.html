@@ -44,6 +44,20 @@ else if(v.includes('ke')||v.includes('tumi')) ans="Ami Suman AI! Suman Manna ama
 else if(v.includes('bhalo')||v.includes('kemon')) ans="Ami bhalo achi! Tumi porasona korcho to? Kichu jigges koro!";
 chat.innerHTML+='<div class="msg ai">'+ans+'</div>';inp.value='';chat.scrollTop=chat.scrollHeight;
 }
+  const API_KEY = "AQ.Ab8RN6IeaXQtjWt_iqMOmzrV1Cz79pLEX4ghHWani818BZF5eg";
+async function ask(){
+let inp=document.getElementById('q');let q=inp.value.trim();if(!q) return;
+let chat=document.getElementById('chat');
+chat.innerHTML+='<div class="msg me">'+q+'</div>';inp.value='';
+chat.innerHTML+='<div class="msg ai" id="loading">Likhchi... ⏳</div>';chat.scrollTop=chat.scrollHeight;
+try{
+let res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key="+API_KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:"Tumi Suman AI, Bangla-English mix e sohoj kore uttor dao. Proshno: "+q}]}]})});
+let data=await res.json();
+let ans=data.candidates[0].content.parts[0].text;
+document.getElementById('loading').innerText=ans;document.getElementById('loading').removeAttribute('id');
+}catch(e){document.getElementById('loading').innerText="Key ta thik bosano hoyni!";}
+chat.scrollTop=chat.scrollHeight;
+}
 </script>
 </body>
 </html>
