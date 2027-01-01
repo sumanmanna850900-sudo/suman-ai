@@ -31,6 +31,10 @@ async function ask(){
 document.getElementById('tmp').innerText="Ami SUMAN AI. Amake baniyeche Suman Manna.";
 return;
   }
+  if(q.toLowerCase().includes("name")||q.includes("naam")||q.includes("nam")){
+document.getElementById('tmp').innerText="Ami SUMAN AI. Amake baniyeche Suman Manna.";
+return;
+  }
 let q=document.getElementById('q').value;
 if(!q) return;
 let chat=document.getElementById('chat');
