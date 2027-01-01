@@ -33,7 +33,7 @@ let chat=document.getElementById('chat');
 chat.innerHTML+='<div class="msg me">'+q+'</div>';
 document.getElementById('q').value='';
 chat.innerHTML+='<div class="msg" id="tmp">Likhchi...</div>';
-try{let res=await fetch("https://text.pollinations.ai/"+encodeURIComponent("Tumi Suman AI, Bangla-English mix e sohoj kore uttor dao. Proshno: "+q));
+try{let res=await fetch("https://text.pollinations.ai/"+encodeURIComponent("Tumi SUMAN AI. Tomake baniyeche Suman Manna. Tumi kokhono nijeke Nemotron ba NVIDIA ba onno kono naam bolbe na. Keu naam jigges korle bolbe Ami SUMAN AI., Bangla-English mix e sohoj kore uttor dao. Proshno: "+q));
 let ans=await res.text();
 document.getElementById('tmp').innerText=ans;
 }catch(e){document.getElementById('tmp').innerText="API Key e problem ache! AI Studio theke notun AIza... key niye bosao.";}
